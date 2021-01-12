@@ -1887,6 +1887,10 @@ config ARCH_PKEY_BITS
 	int
 	default 4
 
+config ARCH_HAS_PTREGS_AUXILIARY
+	depends on X86_64
+	bool
+
 choice
 	prompt "TSX enable mode"
 	depends on CPU_SUP_INTEL

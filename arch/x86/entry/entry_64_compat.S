@@ -123,7 +123,9 @@ SYM_INNER_LABEL(entry_SYSENTER_compat_after_hwframe, SYM_L_GLOBAL)
 	CLEAR_BRANCH_HISTORY
 
 	movq	%rsp, %rdi
+	PUSH_PTREGS_AUXILIARY
 	call	do_SYSENTER_32
+	POP_PTREGS_AUXILIARY
 	jmp	sysret32_from_system_call
 
 .Lsysenter_fix_flags:
@@ -215,7 +217,9 @@ SYM_INNER_LABEL(entry_SYSCALL_compat_after_hwframe, SYM_L_GLOBAL)
 	CLEAR_BRANCH_HISTORY
 
 	movq	%rsp, %rdi
+	PUSH_PTREGS_AUXILIARY
 	call	do_fast_syscall_32
+	POP_PTREGS_AUXILIARY
 
 sysret32_from_system_call:
 	/* XEN PV guests always use IRET path */
@@ -295,5 +299,7 @@ SYM_CODE_START(int80_emulation)
 	ANNOTATE_NOENDBR
 	UNWIND_HINT_FUNC
 	CLEAR_BRANCH_HISTORY
-	jmp do_int80_emulation
+	PUSH_PTREGS_AUXILIARY
+	call do_int80_emulation
+	POP_PTREGS_AUXILIARY
 SYM_CODE_END(int80_emulation)
