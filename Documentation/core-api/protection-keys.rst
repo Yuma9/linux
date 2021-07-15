@@ -172,6 +172,9 @@ Changing permissions of individual keys
 .. kernel-doc:: include/linux/pks.h
         :identifiers: pks_set_readwrite pks_set_nowrite pks_set_noaccess
 
+.. kernel-doc:: include/linux/pks.h
+        :identifiers: pks_update_exception
+
 Overriding Default Fault Behavior
 ---------------------------------
 
